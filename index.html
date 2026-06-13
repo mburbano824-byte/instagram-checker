@@ -1,533 +1,345 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿Quién no te sigue? · Instagram Checker</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Checker</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --text-color: #ffffff;
+            --box-bg: #161616;
+            --border-color: #2a2a2a;
+            --primary-btn: #d5ff3f; 
+            --primary-btn-text: #000000;
+        }
 
-    :root {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --surface2: #1e1e1e;
-      --border: #2a2a2a;
-      --border2: #3a3a3a;
-      --text: #f0ece4;
-      --muted: #888;
-      --accent: #e8ff47;
-      --accent-dim: rgba(232,255,71,0.12);
-      --accent-text: #0a0a0a;
-      --danger: #ff5c5c;
-      --danger-dim: rgba(255,92,92,0.1);
-      --success: #5cffa3;
-      --success-dim: rgba(92,255,163,0.08);
-      --mono: 'DM Mono', monospace;
-      --display: 'Syne', sans-serif;
-    }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-    html { font-size: 16px; }
-    body {
-      font-family: var(--mono);
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+        .container {
+            background-color: var(--box-bg);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
 
-    /* HEADER */
-    header {
-      padding: 2.5rem 2rem 0;
-      max-width: 780px;
-      margin: 0 auto;
-      width: 100%;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 3px 10px;
-      border-radius: 2px;
-      margin-bottom: 1.25rem;
-    }
-    h1 {
-      font-family: var(--display);
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
-    }
-    h1 span { color: var(--accent); }
-    .subtitle {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.7;
-      max-width: 480px;
-      margin-bottom: 2.5rem;
-    }
+        h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
 
-    /* MAIN */
-    main {
-      flex: 1;
-      max-width: 780px;
-      margin: 0 auto;
-      width: 100%;
-      padding: 0 2rem 4rem;
-    }
+        p.subtitle {
+            color: #888;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
 
-    /* INSTRUCCIONES */
-    .instrucciones {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 2rem;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.9;
-    }
-    .instrucciones strong { color: var(--text); font-weight: 500; }
-    .instrucciones ol { padding-left: 1.2rem; }
-    .instrucciones li { margin-bottom: 4px; }
+        .upload-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
 
-    /* DROP ZONES */
-    .drop-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 1.25rem;
-    }
-    .drop-zone {
-      border: 1.5px dashed var(--border2);
-      border-radius: 8px;
-      padding: 2rem 1rem;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-      position: relative;
-    }
-    .drop-zone:hover { border-color: var(--accent); background: var(--accent-dim); }
-    .drop-zone.loaded {
-      border-color: var(--success);
-      border-style: solid;
-      background: var(--success-dim);
-    }
-    .drop-zone input { display: none; }
-    .drop-icon {
-      font-size: 2rem;
-      margin-bottom: 0.6rem;
-      display: block;
-    }
-    .drop-name {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 4px;
-      font-family: var(--mono);
-    }
-    .drop-desc { font-size: 11px; color: var(--muted); }
-    .drop-zone.loaded .drop-name { color: var(--success); }
+        .upload-group {
+            flex: 1;
+            text-align: left;
+            background: #1c1c1e;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
 
-    /* BTN */
-    .btn-analizar {
-      width: 100%;
-      padding: 14px;
-      font-family: var(--display);
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      background: var(--accent);
-      color: var(--accent-text);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
-      margin-bottom: 2rem;
-    }
-    .btn-analizar:disabled { opacity: 0.3; cursor: not-allowed; }
-    .btn-analizar:not(:disabled):hover { opacity: 0.88; }
-    .btn-analizar:not(:disabled):active { transform: scale(0.99); }
+        .upload-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--primary-btn);
+        }
 
-    /* STATS */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 1.75rem;
-    }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-      text-align: center;
-    }
-    .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
-    .stat-num { font-family: var(--display); font-size: 1.75rem; font-weight: 800; }
-    .stat-num.danger { color: var(--danger); }
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            color: #aaa;
+            font-size: 13px;
+        }
 
-    /* TABS */
-    .tabs { display: flex; gap: 8px; margin-bottom: 1rem; align-items: center; flex-wrap: wrap; }
-    .tab-btn {
-      font-family: var(--mono);
-      font-size: 12px;
-      padding: 7px 16px;
-      border: 1px solid var(--border2);
-      background: transparent;
-      color: var(--muted);
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
-    .tab-btn:not(.active):hover { border-color: var(--border2); color: var(--text); }
-    .tabs .spacer { flex: 1; }
-    .search-input {
-      font-family: var(--mono);
-      font-size: 12px;
-      padding: 7px 12px;
-      border: 1px solid var(--border2);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 4px;
-      outline: none;
-      width: 160px;
-      transition: border-color 0.15s;
-    }
-    .search-input:focus { border-color: var(--accent); }
-    .search-input::placeholder { color: var(--muted); }
+        .slider-group {
+            text-align: left;
+            background: #1c1c1e;
+            padding: 20px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
 
-    /* LISTA */
-    .lista-wrap {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      max-height: 360px;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border2) transparent;
-      background: var(--surface);
-    }
-    .lista-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      transition: background 0.12s;
-    }
-    .lista-item:last-child { border-bottom: none; }
-    .lista-item:hover { background: var(--surface2); }
-    .lista-num { color: var(--muted); min-width: 30px; font-size: 11px; }
-    .lista-user { flex: 1; font-weight: 500; color: var(--text); }
-    .lista-link {
-      font-size: 11px;
-      color: var(--accent);
-      text-decoration: none;
-      opacity: 0.7;
-      transition: opacity 0.15s;
-    }
-    .lista-link:hover { opacity: 1; }
-    .lista-empty {
-      padding: 3rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
+        .slider-group label {
+            font-size: 14px;
+            color: #ccc;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+        }
 
-    /* FOOTER DE LISTA */
-    .lista-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 1rem;
-    }
-    .conteo { font-size: 12px; color: var(--muted); }
-    .btn-dl {
-      font-family: var(--mono);
-      font-size: 12px;
-      padding: 7px 16px;
-      border: 1px solid var(--border2);
-      background: transparent;
-      color: var(--text);
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .btn-dl:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+        .slider-group label span {
+            color: var(--primary-btn);
+            font-weight: bold;
+        }
 
-    /* ERROR */
-    .error-msg {
-      display: none;
-      background: var(--danger-dim);
-      border: 1px solid var(--danger);
-      border-radius: 6px;
-      padding: 0.75rem 1rem;
-      font-size: 12px;
-      color: var(--danger);
-      margin-top: 1rem;
-    }
+        input[type="range"] {
+            width: 100%;
+            margin-top: 15px;
+            accent-color: var(--primary-btn);
+        }
 
-    /* PRIVACIDAD */
-    .privacy {
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      padding: 1rem 0 0;
-      line-height: 1.7;
-    }
-    .privacy strong { color: var(--text); }
+        button {
+            background-color: var(--primary-btn);
+            color: var(--primary-btn-text);
+            border: none;
+            border-radius: 8px;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            width: 100%;
+        }
 
-    /* RESULTADO */
-    #resultado { display: none; }
+        button:hover {
+            opacity: 0.85;
+        }
 
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 2rem;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    footer a { color: var(--muted); text-decoration: underline; }
+        .results {
+            margin-top: 40px;
+            text-align: left;
+            display: none;
+        }
 
-    @media (max-width: 540px) {
-      .drop-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      h1 { font-size: 2rem; }
-    }
-  </style>
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-box {
+            flex: 1;
+            text-align: center;
+            background: #1c1c1e;
+            padding: 20px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-box span {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box strong {
+            font-size: 28px;
+            color: white;
+            font-weight: 800;
+        }
+        
+        .stat-box.highlight strong {
+            color: #ff3b30;
+        }
+
+        .user-list {
+            list-style: none;
+            padding: 0;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: #1c1c1e;
+        }
+
+        .user-list li {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-list li:last-child {
+            border-bottom: none;
+        }
+
+        .user-list li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .user-list li a:hover {
+            color: var(--primary-btn);
+        }
+        
+        .user-list li span {
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <div class="tag">Instagram · Gratis · Sin servidor</div>
-  <h1>¿Quién <span>no</span> te<br>sigue de vuelta?</h1>
-  <p class="subtitle">Sube tus archivos JSON de Instagram y descubre al instante quién no te corresponde. Todo corre en tu navegador — ningún dato sale de tu dispositivo.</p>
-</header>
+    <div class="container">
+        <h1>¿Quién <span style="color: var(--primary-btn);">no</span> te sigue de vuelta?</h1>
+        <p class="subtitle">Sube tus archivos JSON y descúbrelo al instante.</p>
 
-<main>
+        <div class="upload-row">
+            <div class="upload-group">
+                <label>✓ following.json (A quiénes sigues)</label>
+                <input type="file" id="followingFile" accept=".json">
+            </div>
 
-  <div class="instrucciones">
-    <strong>Cómo obtener tus archivos:</strong>
-    <ol>
-      <li>Ve a Instagram → Configuración → <strong>Tu actividad → Descargar tu información</strong></li>
-      <li>Selecciona formato <strong>JSON</strong>, solicita la descarga y espera el email</li>
-      <li>Descomprime el ZIP y busca <strong>following.json</strong> y <strong>followers_1.json</strong></li>
-      <li>Súbelos aquí abajo ↓</li>
-    </ol>
-  </div>
+            <div class="upload-group">
+                <label>✓ followers_1.json (Tus seguidores)</label>
+                <input type="file" id="followersFile" accept=".json">
+            </div>
+        </div>
 
-  <div class="drop-grid">
-    <div class="drop-zone" id="drop-following" onclick="document.getElementById('input-following').click()" ondragover="handleDragOver(event,this)" ondragleave="handleDragLeave(this)" ondrop="handleDrop(event,'following')">
-      <span class="drop-icon">📤</span>
-      <p class="drop-name" id="label-following">following.json</p>
-      <p class="drop-desc">A quiénes sigues</p>
-      <input type="file" id="input-following" accept=".json" onchange="loadFile(this,'following')">
-    </div>
-    <div class="drop-zone" id="drop-followers" onclick="document.getElementById('input-followers').click()" ondragover="handleDragOver(event,this)" ondragleave="handleDragLeave(this)" ondrop="handleDrop(event,'followers')">
-      <span class="drop-icon">📥</span>
-      <p class="drop-name" id="label-followers">followers_1.json</p>
-      <p class="drop-desc">Tus seguidores</p>
-      <input type="file" id="input-followers" accept=".json" onchange="loadFile(this,'followers')">
-    </div>
-  </div>
+        <div class="slider-group">
+            <label>
+                Excluir tus seguidos más antiguos (Cuentas famosas): 
+                <span id="sliderValue">0 excluidos</span>
+            </label>
+            <input type="range" id="filterSlider" min="0" max="1500" value="0" oninput="document.getElementById('sliderValue').innerText = this.value + ' excluidos'">
+        </div>
 
-  <button class="btn-analizar" id="btn-analizar" onclick="analizar()" disabled>Analizar →</button>
+        <button onclick="processFiles()">Analizar →</button>
 
-  <div id="resultado">
-    <div class="stats-grid">
-      <div class="stat-card">
-        <p class="stat-label">Sigues</p>
-        <p class="stat-num" id="stat-following">0</p>
-      </div>
-      <div class="stat-card">
-        <p class="stat-label">Te siguen</p>
-        <p class="stat-num" id="stat-followers">0</p>
-      </div>
-      <div class="stat-card">
-        <p class="stat-label">No te siguen</p>
-        <p class="stat-num danger" id="stat-no-siguen">0</p>
-      </div>
-      <div class="stat-card">
-        <p class="stat-label">No les sigues</p>
-        <p class="stat-num" id="stat-tu-no">0</p>
-      </div>
+        <div class="results" id="resultsArea">
+            <div class="stats">
+                <div class="stat-box">
+                    <span>SIGUES</span>
+                    <strong id="statFollowing">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>TE SIGUEN</span>
+                    <strong id="statFollowers">0</strong>
+                </div>
+                <div class="stat-box highlight">
+                    <span>NO TE SIGUEN</span>
+                    <strong id="statNotFollowing">0</strong>
+                </div>
+            </div>
+            <ul class="user-list" id="userList"></ul>
+        </div>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-nosiguen" onclick="cambiarTab('nosiguen')">❌ No te siguen</button>
-      <button class="tab-btn" id="tab-tunosigues" onclick="cambiarTab('tunosigues')">👻 No les sigues</button>
-      <span class="spacer"></span>
-      <input type="text" class="search-input" id="buscar" placeholder="Buscar usuario..." oninput="filtrar()">
-    </div>
+    <script>
+        function readFileAsync(file) {
+            return new Promise((resolve, reject) => {
+                let reader = new FileReader();
+                reader.onload = () => resolve(JSON.parse(reader.result));
+                reader.onerror = reject;
+                reader.readAsText(file);
+            });
+        }
 
-    <div class="lista-wrap">
-      <div id="lista-items"></div>
-    </div>
+        function extractUsers(data, isFollowingFile = false) {
+            let users = [];
+            if (isFollowingFile && data.relationships_following) {
+                data = data.relationships_following;
+            }
 
-    <div class="lista-footer">
-      <span class="conteo" id="conteo-visible"></span>
-      <button class="btn-dl" onclick="descargarTXT()">⬇ Descargar .txt</button>
-    </div>
-  </div>
+            for (let item of data) {
+                try {
+                    let stringData = item.string_list_data;
+                    if (stringData && stringData.length > 0) {
+                        // Extraemos el nombre de usuario directamente del enlace (href) para evitar errores de formato
+                        let href = stringData[0].href;
+                        let parts = href.split('/').filter(Boolean);
+                        let username = parts[parts.length - 1]; 
+                        if (username) {
+                            users.push(username);
+                        }
+                    }
+                } catch (e) {
+                    console.error("No se pudo extraer usuario", e);
+                }
+            }
+            return users;
+        }
 
-  <div class="error-msg" id="error-msg"></div>
+        async function processFiles() {
+            const followersInput = document.getElementById('followersFile');
+            const followingInput = document.getElementById('followingFile');
+            const sliderLimit = parseInt(document.getElementById('filterSlider').value, 10);
 
-  <p class="privacy">🔒 <strong>Tu privacidad está protegida.</strong> Ningún archivo se sube a ningún servidor.<br>Todo el análisis ocurre en tu navegador y los datos no salen de tu dispositivo.</p>
+            if (!followersInput.files.length || !followingInput.files.length) {
+                alert("Por favor, sube ambos archivos JSON.");
+                return;
+            }
 
-</main>
+            try {
+                const followersRaw = await readFileAsync(followersInput.files[0]);
+                const followingRaw = await readFileAsync(followingInput.files[0]);
 
-<footer>
-  Herramienta gratuita · Sin registro · Sin anuncios
-</footer>
+                const followersList = extractUsers(followersRaw, false);
+                let followingList = extractUsers(followingRaw, true);
 
-<script>
-  const datos = { following: null, followers: null };
-  let tabActual = 'nosiguen';
-  let listaNoSiguen = [], listaTuNoSigues = [];
+                // Aplicar el corte del deslizador
+                // Elimina los últimos 'X' elementos del array (los followings más antiguos)
+                if (sliderLimit > 0 && sliderLimit < followingList.length) {
+                    followingList = followingList.slice(0, followingList.length - sliderLimit);
+                }
 
-  function cargarUsernames(data) {
-    const set = new Set();
-    function extraer(lista) {
-      if (!Array.isArray(lista)) return;
-      lista.forEach(item => {
-        (item.string_list_data || []).forEach(entry => {
-          const u = (entry.value || (entry.href || '').split('/').filter(Boolean).pop() || '').toLowerCase();
-          if (u) set.add(u);
-        });
-      });
-    }
-    if (Array.isArray(data)) { extraer(data); }
-    else if (typeof data === 'object' && data !== null) { Object.values(data).forEach(v => extraer(v)); }
-    return set;
-  }
+                const followersSet = new Set(followersList);
+                const notFollowingBack = followingList.filter(user => !followersSet.has(user));
 
-  function loadFile(input, tipo) {
-    const file = input.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      try {
-        datos[tipo] = JSON.parse(e.target.result);
-        document.getElementById('label-' + tipo).textContent = '✓ ' + file.name;
-        document.getElementById('drop-' + tipo).classList.add('loaded');
-        verificarListos();
-      } catch(err) {
-        mostrarError('Error al leer ' + file.name + ': el archivo no es un JSON válido.');
-      }
-    };
-    reader.readAsText(file);
-  }
+                // Actualizar interfaz
+                document.getElementById('statFollowing').textContent = followingList.length;
+                document.getElementById('statFollowers').textContent = followersList.length;
+                document.getElementById('statNotFollowing').textContent = notFollowingBack.length;
 
-  function verificarListos() {
-    const btn = document.getElementById('btn-analizar');
-    btn.disabled = !(datos.following && datos.followers);
-  }
+                const userList = document.getElementById('userList');
+                userList.innerHTML = ''; 
 
-  function analizar() {
-    ocultarError();
-    try {
-      const following = cargarUsernames(datos.following);
-      const followers = cargarUsernames(datos.followers);
-      if (following.size === 0) { mostrarError('No se encontraron cuentas en following.json. ¿Subiste el archivo correcto?'); return; }
-      if (followers.size === 0) { mostrarError('No se encontraron cuentas en followers_1.json. ¿Subiste el archivo correcto?'); return; }
+                notFollowingBack.forEach(user => {
+                    const li = document.createElement('li');
+                    const link = document.createElement('a');
+                    link.href = `https://www.instagram.com/${user}/`;
+                    link.target = "_blank";
+                    link.textContent = user;
+                    
+                    const span = document.createElement('span');
+                    span.textContent = "Ver perfil ↗";
 
-      listaNoSiguen  = [...following].filter(u => !followers.has(u)).sort();
-      listaTuNoSigues = [...followers].filter(u => !following.has(u)).sort();
+                    li.appendChild(link);
+                    li.appendChild(span);
+                    userList.appendChild(li);
+                });
 
-      document.getElementById('stat-following').textContent = following.size;
-      document.getElementById('stat-followers').textContent = followers.size;
-      document.getElementById('stat-no-siguen').textContent = listaNoSiguen.length;
-      document.getElementById('stat-tu-no').textContent = listaTuNoSigues.length;
-      document.getElementById('resultado').style.display = 'block';
-      document.getElementById('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      cambiarTab('nosiguen');
-    } catch(e) {
-      mostrarError('Error inesperado: ' + e.message);
-    }
-  }
+                document.getElementById('resultsArea').style.display = 'block';
 
-  function cambiarTab(tab) {
-    tabActual = tab;
-    ['nosiguen','tunosigues'].forEach(t => {
-      document.getElementById('tab-' + t).classList.toggle('active', t === tab);
-    });
-    document.getElementById('buscar').value = '';
-    filtrar();
-  }
-
-  function filtrar() {
-    const q = (document.getElementById('buscar').value || '').toLowerCase();
-    const lista = tabActual === 'nosiguen' ? listaNoSiguen : listaTuNoSigues;
-    const filtrada = q ? lista.filter(u => u.includes(q)) : lista;
-    renderLista(filtrada);
-  }
-
-  function renderLista(lista) {
-    const cont = document.getElementById('lista-items');
-    if (lista.length === 0) {
-      cont.innerHTML = '<div class="lista-empty">Sin resultados</div>';
-    } else {
-      cont.innerHTML = lista.map((u, i) =>
-        `<div class="lista-item">
-          <span class="lista-num">${i + 1}</span>
-          <span class="lista-user">@${u}</span>
-          <a class="lista-link" href="https://instagram.com/${u}" target="_blank" rel="noopener">ver perfil ↗</a>
-        </div>`
-      ).join('');
-    }
-    document.getElementById('conteo-visible').textContent = `${lista.length} cuenta${lista.length !== 1 ? 's' : ''}`;
-  }
-
-  function descargarTXT() {
-    const lista = tabActual === 'nosiguen' ? listaNoSiguen : listaTuNoSigues;
-    const titulo = tabActual === 'nosiguen' ? 'NO ME SIGUEN DE VUELTA' : 'YO NO LES SIGO';
-    let txt = titulo + '\n' + '='.repeat(40) + '\n\n';
-    lista.forEach((u, i) => { txt += `${i + 1}. @${u}\n`; });
-    txt += `\nTotal: ${lista.length} cuentas\n`;
-    const blob = new Blob([txt], { type: 'text/plain' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = tabActual === 'nosiguen' ? 'no_me_siguen.txt' : 'yo_no_les_sigo.txt';
-    a.click();
-  }
-
-  function handleDragOver(e, el) {
-    e.preventDefault();
-    el.style.borderColor = 'var(--accent)';
-    el.style.background = 'var(--accent-dim)';
-  }
-  function handleDragLeave(el) {
-    if (!el.classList.contains('loaded')) {
-      el.style.borderColor = '';
-      el.style.background = '';
-    }
-  }
-  function handleDrop(e, tipo) {
-    e.preventDefault();
-    const file = e.dataTransfer.files[0];
-    if (!file) return;
-    loadFile({ files: [file] }, tipo);
-    handleDragLeave(document.getElementById('drop-' + tipo));
-  }
-
-  function mostrarError(msg) {
-    const el = document.getElementById('error-msg');
-    el.textContent = msg;
-    el.style.display = 'block';
-  }
-  function ocultarError() {
-    document.getElementById('error-msg').style.display = 'none';
-  }
-</script>
+            } catch (error) {
+                alert("Error procesando los archivos. Verifica que subiste los archivos correctos.");
+                console.error(error);
+            }
+        }
+    </script>
 </body>
 </html>
